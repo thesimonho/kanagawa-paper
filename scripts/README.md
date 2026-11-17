@@ -12,6 +12,8 @@ Install mise, then run `mise install` and `mise exec -- npm ci --ignore-scripts`
 
 `generate.ts` updates extras and the palette Markdown. The generation action uses it plus panvimdoc to produce Neovim help from the root README. Never hand-edit generated help. PR validation generates these files and uploads them for inspection. The post-merge publisher commits only generated files; normal source work still requires PR review. `ci/release/` owns independent versions and frozen artifact publication.
 
+`mise run dev [ink|canvas]` runs `dev/editors.sh`. It starts one watcher for all targets, waits for the first build, then opens VS Code and Zed on the repository and Neovim in the foreground. Closing Neovim stops the watcher. VS Code uses an isolated profile under the ignored `.dev/` directory, which loads `dist/vscode` as a development extension and sets the theme. Zed uses the dev extension installed from `dist/zed`; the script warns if it points at another checkout and leaves Zed's theme setting alone. Neovim reloads after each build through `.lazy.lua`. VS Code needs **Developer: Reload Window** and Zed needs **zed: reload extensions**.
+
 `ci/` contains hosted publication entry points and their dependencies. `build/` contains shared build and assembly tools; `test/` contains test runners and bootstrap code. Generation remains at this level. `theme-audit/` contains the Neovim syntax specimen, contributor fixtures, editor collectors, and evidence comparison tools; it is not included in theme distributions.
 
 Build output, local previews, and temporary experiments are disposable.

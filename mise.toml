@@ -33,6 +33,13 @@ arg "[output]" default="dist" help="Output directory"
 '''
 run = 'npm run watch -- "${usage_target?}" --output "${usage_output?}"'
 
+[tasks.dev]
+description = "Open Neovim, VS Code, and Zed on this checkout's build with live rebuilds"
+usage = '''
+arg "[theme]" default="ink" help="Initial theme: ink or canvas"
+'''
+run = 'bash scripts/dev/editors.sh "${usage_theme?}"'
+
 [tasks.generate]
 description = "Generate extras and palette preview locally"
 run = "npm run generate"
