@@ -23,7 +23,14 @@ mkdir -p "$state/vscode/User"
 
 node --import tsx scripts/build/watch.ts all >"$log" 2>&1 &
 watcher=$!
-trap 'kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null || true' EXIT
+pids=("$watcher")
+zed_theme=""
+cleanup() {
+	kill "${pids[@]}" 2>/dev/null || true
+	wait "${pids[@]}" 2>/dev/null || true
+	[[ -z "$zed_theme" ]] || rm -f "$zed_theme"
+}
+trap cleanup EXIT
 
 echo "Building all targets (log: $log)..."
 until grep -q '^\[build\] ready$' "$log"; do
@@ -47,39 +54,51 @@ settings["workbench.startupEditor"] ??= "none";
 settings["security.workspace.trust.enabled"] ??= false;
 fs.writeFileSync(file, JSON.stringify(settings, null, 2) + "\n");
 ' "$settings" "$label"
+# Zed: the theme is selected in Zed's own settings, so it is not changed here.
+zed_cmd=()
+zed_config="${XDG_CONFIG_HOME:-$HOME/.config}/zed"
+if command -v zed >/dev/null; then
+	zed_cmd=(zed)
+elif command -v zeditor >/dev/null; then
+	zed_cmd=(zeditor)
+elif command -v flatpak >/dev/null && flatpak info dev.zed.Zed >/dev/null 2>&1; then
+	zed_cmd=(flatpak run dev.zed.Zed)
+	zed_config="$HOME/.var/app/dev.zed.Zed/config/zed"
+fi
+if ((${#zed_cmd[@]})); then
+	zed_theme="$zed_config/themes/kanagawa-paper-dev.json"
+fi
+
+# Copy the build where VS Code and Zed watch for theme changes, then keep
+# copying after each rebuild (see sync.ts). It stops with this script.
+vscode_extension="$state/vscode-extension"
+sync_args=(--root "$root" --log "$log" --vscode "$vscode_extension")
+[[ -n "$zed_theme" ]] && sync_args+=(--zed "$zed_theme")
+node --import tsx scripts/dev/sync.ts "${sync_args[@]}" --once
+node --import tsx scripts/dev/sync.ts "${sync_args[@]}" &
+pids+=($!)
+
 if command -v code >/dev/null; then
 	code --new-window \
 		--user-data-dir "$state/vscode" \
 		--extensions-dir "$state/vscode/extensions" \
-		--extensionDevelopmentPath="$root/dist/vscode" \
+		--extensionDevelopmentPath="$vscode_extension" \
 		"$root" >/dev/null 2>&1 &
 else
 	echo "VS Code: 'code' not found; skipped." >&2
 fi
 
-# Zed: uses the dev extension installed from dist/zed. The theme is selected
-# in Zed's own settings, so it is not changed here.
-zed_cmd=()
-zed_data="${XDG_DATA_HOME:-$HOME/.local/share}/zed"
-if command -v zed >/dev/null; then
-	zed_cmd=(zed)
-elif command -v zeditor >/dev/null; then
-	zed_cmd=(zeditor)
-elif flatpak info dev.zed.Zed >/dev/null 2>&1; then
-	zed_cmd=(flatpak run dev.zed.Zed)
-	zed_data="$HOME/.var/app/dev.zed.Zed/data/zed"
-fi
-if ((${#zed_cmd[@]})); then
-	link="$zed_data/extensions/installed/kanagawa-paper-theme"
-	if [[ "$(readlink -f "$link" 2>/dev/null)" != "$(readlink -f "$root/dist/zed")" ]]; then
-		echo "Zed: dev extension is not installed from $root/dist/zed." >&2
-		echo "     Use 'Install Dev Extension' in Zed and select that directory." >&2
+if [[ -n "$zed_theme" ]]; then
+	# Detach Zed so it stays open after this script ends.
+	if command -v setsid >/dev/null; then
+		setsid "${zed_cmd[@]}" "$root" >/dev/null 2>&1 </dev/null &
+	else
+		nohup "${zed_cmd[@]}" "$root" >/dev/null 2>&1 </dev/null &
 	fi
-	setsid "${zed_cmd[@]}" "$root" >/dev/null 2>&1 </dev/null &
-	echo "Zed: select '$label' with the theme selector if it is not active."
+	echo "Zed: select '$label (dev)' with the theme selector if it is not active."
 else
 	echo "Zed: not found; skipped." >&2
 fi
 
-echo "After a rebuild: Neovim reloads itself; run 'Developer: Reload Window' in VS Code; run 'zed: reload extensions' in Zed."
+echo "After a rebuild, all three editors update by themselves."
 KANAGAWA_PAPER_THEME="$theme" nvim
