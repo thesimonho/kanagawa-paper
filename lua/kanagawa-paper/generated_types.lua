@@ -165,6 +165,7 @@
 ---@field bg_m1? ColorSpec
 ---@field bg_dim? ColorSpec
 ---@field bg? ColorSpec
+---@field bg_sidebar? ColorSpec
 ---@field bg_p1? ColorSpec
 ---@field bg_p2? ColorSpec
 ---@field bg_gutter? ColorSpec
@@ -173,6 +174,7 @@
 ---@field bg_search? ColorSpec
 ---@field bg_visual? ColorSpec
 ---@field bg_statusline? ColorSpec
+---@field bg_statusline_nc? ColorSpec
 ---@field border? ColorSpec
 ---@field header1? ColorSpec
 ---@field header2? ColorSpec
