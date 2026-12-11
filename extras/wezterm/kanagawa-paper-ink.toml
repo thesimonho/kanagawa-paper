@@ -12,8 +12,8 @@ cursor_border = "#c4b28a"
 cursor_fg = "#1F1F28"
 selection_bg = "#363646"
 selection_fg = "#DCD7BA"
-split = "#8992a7"
-compose_cursor = "#658594"
+split = "#393836"
+compose_cursor = "#c4b28a"
 scrollbar_thumb = "#363646"
 
 ansi = [
@@ -42,8 +42,8 @@ brights = [
 17 = "#c4746e"
 
 [colors.tab_bar]
-background = "#2A2A37"
-inactive_tab_edge = "#658594"
+background = "#16161D"
+inactive_tab_edge = "#c4b28a"
 
 [colors.tab_bar.active_tab]
 fg_color = "#c4b28a"
@@ -52,7 +52,7 @@ intensity = "Bold"
 
 [colors.tab_bar.inactive_tab]
 fg_color = "#9e9b93"
-bg_color = "#2A2A37"
+bg_color = "#16161D"
 
 [colors.tab_bar.inactive_tab_hover]
 fg_color = "#a292a3"
@@ -60,7 +60,7 @@ bg_color = "#1F1F28"
 
 [colors.tab_bar.new_tab]
 fg_color = "#9e9b93"
-bg_color = "#2A2A37"
+bg_color = "#16161D"
 
 [colors.tab_bar.new_tab_hover]
 fg_color = "#a292a3"

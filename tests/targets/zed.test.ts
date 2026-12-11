@@ -36,10 +36,20 @@ test("Zed builds both variants with valid inherited colors and extension metadat
         rendered.style["editor.background"],
       );
       assert.equal(rendered.style["border.transparent"].slice(-2), "00");
-      assert.equal(
-        rendered.style["panel.focused_border"],
-        theme.ui.surface.tones.m3,
-      );
+      for (const [key, expected] of Object.entries({
+        "panel.focused_border": theme.ui.border.focus,
+        "pane.focused_border": theme.ui.border.focus,
+        "pane_group.border": theme.ui.border.separator,
+        "border.variant": theme.ui.border.subtle,
+        "panel.background": theme.ui.surface.sidebar.background,
+        "surface.background": theme.ui.surface.sidebar.background,
+        "element.hover": theme.ui.list.hover,
+        "element.selected": theme.ui.list.selected,
+        "ghost_element.hover": theme.ui.menu.hover,
+        "text.disabled": theme.ui.text.secondary,
+        "text.placeholder": theme.ui.text.secondary,
+      }))
+        assert.equal(rendered.style[key], expected, key);
       assert.equal(
         rendered.style["conflict.background"],
         theme.status.error.subtle,
@@ -70,6 +80,8 @@ test("Zed builds both variants with valid inherited colors and extension metadat
       ])
         assert.equal(rendered.style[key], neovim.ui.indent_scope);
       assert.equal(rendered.style.syntax.variable, undefined);
+      assert.equal(rendered.style.syntax.property.color, neovim.syn.member);
+      assert.equal(rendered.style.syntax.constant.color, neovim.syn.constant);
       assert.equal(rendered.style.syntax.function.color, theme.syntax.function);
       assert.equal(
         rendered.style.syntax["punctuation.special"].color,

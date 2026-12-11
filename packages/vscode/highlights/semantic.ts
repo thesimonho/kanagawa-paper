@@ -78,7 +78,7 @@ export function vscodeSemanticColors(theme: Theme, styles: StylePolicy) {
       foreground: theme.syntax.constant,
       fontStyle: textMateStyle(styles.builtinVariable),
     },
-    property: theme.syntax.identifier,
+    property: theme.syntax.member,
     "property.readonly": theme.syntax.constant,
     stringLiteral: theme.syntax.string,
     struct: {

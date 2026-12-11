@@ -287,9 +287,9 @@
         "scrollbar": "#cbc8bc",
         "special": "#6a7893",
         "tabline": {
-          "bg": "#cbc8bc",
-          "bg_alternate": "#cbc8bc",
-          "bg_inactive": "#cbc8bc",
+          "bg": "#d8d8d2",
+          "bg_alternate": "#d8d8d2",
+          "bg_inactive": "#d8d8d2",
           "bg_selected": "#e1e1de",
           "fg_alternate": "#947992",
           "fg_inactive": "#77746c",
@@ -297,7 +297,7 @@
           "indicator": "#6a7893"
         },
         "whitespace": "#92928b",
-        "win_separator": "#8287a0",
+        "win_separator": "#a6a69c",
         "yank": "#a297a2"
       },
       "vcs": {
@@ -455,8 +455,8 @@
     },
     "theme": {
       "accent": {
-        "accent1": "#658594",
-        "accent2": "#b6927b",
+        "accent1": "#c4b28a",
+        "accent2": "#605674",
         "accent3": "#6A9589",
         "accent4": "#7a8382",
         "accent5": "#c4746e",
@@ -555,7 +555,7 @@
         "bg": "#1F1F28",
         "bg_cursorline": "#2A2A37",
         "bg_cursorline_alt": "#363646",
-        "bg_dim": "#181820",
+        "bg_dim": "#1a1a22",
         "bg_gutter": "none",
         "bg_m1": "#1a1a22",
         "bg_m2": "#181820",
@@ -564,7 +564,7 @@
         "bg_p1": "#2A2A37",
         "bg_p2": "#363646",
         "bg_search": "#938AA9",
-        "bg_statusline": "#2A2A37",
+        "bg_statusline": "#16161D",
         "bg_visual": "#363646",
         "border": "#625e5a",
         "fg": "#DCD7BA",
@@ -596,19 +596,19 @@
           "fg_sel": "none"
         },
         "scrollbar": "#363646",
-        "special": "#658594",
+        "special": "#c4b28a",
         "tabline": {
-          "bg": "#16161D",
-          "bg_alternate": "#16161D",
-          "bg_inactive": "#16161D",
+          "bg": "#1a1a22",
+          "bg_alternate": "#1a1a22",
+          "bg_inactive": "#1a1a22",
           "bg_selected": "#1F1F28",
           "fg_alternate": "#a292a3",
           "fg_inactive": "#393836",
           "fg_selected": "#c5c9c5",
-          "indicator": "#658594"
+          "indicator": "#c4b28a"
         },
         "whitespace": "#54546D",
-        "win_separator": "#8992a7",
+        "win_separator": "#393836",
         "yank": "#54546D"
       },
       "vcs": {

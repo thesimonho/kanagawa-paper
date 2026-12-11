@@ -7,6 +7,9 @@ import { spawnSync } from "node:child_process";
 import { build, root } from "../../scripts/build/build.ts";
 import { artifactParity } from "../support/files.ts";
 import type { NeovimColors } from "../../packages/neovim/adapter.ts";
+import { resolveTheme } from "../../shared/color/evaluate.ts";
+import { ink } from "../../shared/themes/ink.ts";
+import { canvas } from "../../shared/themes/canvas.ts";
 import {
   validateIconDimensions,
   validateTheme,
@@ -136,6 +139,16 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         ),
       );
       const colors = rendered.colors;
+      const shared = resolveTheme(variant === "ink" ? ink : canvas);
+      assert.equal(colors["list.hoverBackground"], shared.ui.list.hover);
+      assert.equal(
+        colors["list.activeSelectionBackground"],
+        shared.ui.list.selected,
+      );
+      assert.equal(
+        colors["sideBar.background"],
+        shared.ui.surface.sidebar.background,
+      );
       for (const [key, role] of Object.entries({
         "editor.foreground": theme.ui.fg,
         "editorIndentGuide.activeBackground1": theme.ui.indent_scope,
@@ -156,7 +169,6 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         "quickInputList.focusBackground": theme.ui.bg_cursorline_alt,
         "gitDecoration.conflictingResourceForeground": theme.diag.error,
         "editorHoverWidget.border": theme.ui.float.fg_border,
-        "list.activeSelectionBackground": theme.ui.bg_cursorline_alt,
         "editor.selectionBackground": theme.ui.bg_visual,
         "editor.inactiveSelectionBackground": theme.ui.bg_visual,
         "terminal.selectionBackground": theme.ui.bg_visual,
@@ -299,6 +311,14 @@ test("VS Code tracks current installed Neovim semantics", async () => {
       assert.equal(
         rendered.semanticTokenColors.property,
         hex("@lsp.type.property"),
+      );
+      assert.equal(
+        rendered.semanticTokenColors.property,
+        hex("@variable.member"),
+      );
+      assert.equal(
+        rendered.semanticTokenColors["variable.readonly"],
+        theme.syn.constant,
       );
       assert.equal(
         rendered.semanticTokenColors["property.readonly"],

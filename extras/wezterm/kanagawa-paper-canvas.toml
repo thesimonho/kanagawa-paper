@@ -12,7 +12,7 @@ cursor_border = "#6a7893"
 cursor_fg = "#e1e1de"
 selection_bg = "#b2acb2"
 selection_fg = "#616569"
-split = "#8287a0"
+split = "#a6a69c"
 compose_cursor = "#6a7893"
 scrollbar_thumb = "#cbc8bc"
 

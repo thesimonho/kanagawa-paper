@@ -18,7 +18,7 @@ function M.setup(colors, opts)
 		["@lsp.type.method"] = vim.tbl_extend("force", { fg = theme.syn.fun }, styles.functions), -- Function
 		["@lsp.type.namespace"] = { fg = theme.syn.keyword }, -- Structure
 		["@lsp.type.parameter"] = { fg = theme.syn.parameter }, -- Identifier
-		-- ["@lsp.type.property"] = { link = "Identifier" },
+		["@lsp.type.property"] = { link = "@variable.member" },
 		-- ["@lsp.type.struct"] = { link = "Structure" },
 		-- ["@lsp.type.type"] = { link = "Type" },
 		-- ["@lsp.type.typeParameter"] = { link = "TypeDef" },

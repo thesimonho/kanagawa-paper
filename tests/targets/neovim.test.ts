@@ -24,7 +24,7 @@ for (const [name, definition] of Object.entries({ ink, canvas })) {
     });
     assert.equal(
       resolved.ui.bg_sidebar,
-      name === "canvas" ? "#d8d8d2" : "#181820",
+      name === "canvas" ? "#d8d8d2" : "#1a1a22",
     );
     assert.equal(
       resolved.ui.bg_statusline_nc,
