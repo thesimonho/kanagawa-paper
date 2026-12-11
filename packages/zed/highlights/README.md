@@ -12,7 +12,7 @@ Zed controls semantic-token routing; these theme mappings cannot recover distinc
 
 Structural emphasis uses function fallbacks and specific call, type-definition, and control-flow captures. General type names remain plain. Declarations routed only to `type` cannot be bold independently of annotations; function references routed to `function` share its fallback style.
 
-Metadata `attribute` and distinct `type.annotation` captures use supplementary italics. Generic `type` remains inheritable so class constructor uses are not all italicized. Annotation/decorator distinctions discarded by semantic routing cannot be restored in the theme. Object properties keep their existing style.
+Metadata `attribute` and distinct `type.annotation` captures use supplementary italics. Generic `type` remains inheritable so class constructor uses are not all italicized. Annotation/decorator distinctions discarded by semantic routing cannot be restored in the theme. Object properties use the primary accent. The default routing does not separate property declarations from reads. Ordinary variables inherit normal text; explicit constants and built-in functions keep separate roles.
 
 The shared Zed `attribute` category can also include markup attribute names; the theme cannot separate those from declaration metadata when they resolve to the same category.
 

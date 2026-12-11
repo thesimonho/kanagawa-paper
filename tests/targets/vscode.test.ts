@@ -240,7 +240,6 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         "Declaration Keywords": "@keyword.function",
         "Built-in Types": "@type.builtin",
         Modules: "@module",
-        Members: "@variable.member",
         "Built-in Variables": "@variable.builtin",
         Booleans: "Boolean",
       }))
@@ -279,8 +278,6 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         selfParameter: "@variable.builtin",
         "class.builtin": "@type.builtin",
         "type.builtin": "@type.builtin",
-        "variable.builtin.classMember": "@variable.member",
-        "variable.classMember": "@variable.member",
       }))
         assert.equal(
           rendered.semanticTokenColors[token].foreground,
@@ -305,25 +302,56 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         false,
       );
       assert.equal(
-        rendered.semanticTokenColors["variable.classMember.readonly"],
-        theme.syn.constant,
+        rendered.semanticTokenColors["variable.builtin.classMember"].foreground,
+        shared.syntax.member,
       );
+      const memberReference = shared.accents.primary;
+      // Property references use identifier emphasis; declarations and locals stay neutral.
+      for (const token of [
+        "property",
+        "property.readonly",
+        "variable.classMember.readonly",
+      ])
+        assert.equal(
+          rendered.semanticTokenColors[token],
+          memberReference,
+          token,
+        );
       assert.equal(
-        rendered.semanticTokenColors.property,
-        hex("@lsp.type.property"),
-      );
-      assert.equal(
-        rendered.semanticTokenColors.property,
-        hex("@variable.member"),
+        rendered.semanticTokenColors["variable.classMember"].foreground,
+        memberReference,
       );
       assert.equal(
         rendered.semanticTokenColors["variable.readonly"],
-        theme.syn.constant,
+        theme.ui.fg,
+      );
+      for (const base of ["property", "variable.classMember"])
+        for (const modifier of [
+          "declaration",
+          "definition",
+          "readonly.declaration",
+          "readonly.definition",
+        ]) {
+          const selector = `${base}.${modifier}`;
+          assert.equal(
+            rendered.semanticTokenColors[selector],
+            theme.ui.fg,
+            selector,
+          );
+        }
+      assert.equal(rendered.semanticTokenColors.enumMember, theme.syn.constant);
+      assert.equal(hex("@lsp.type.property"), memberReference);
+      assert.equal(
+        hex("@lsp.typemod.property.declaration"),
+        theme.ui.fg.toLowerCase(),
       );
       assert.equal(
-        rendered.semanticTokenColors["property.readonly"],
-        hex("@lsp.mod.readonly"),
+        hex("@lsp.typemod.property.definition"),
+        theme.ui.fg.toLowerCase(),
       );
+      assert.equal(groups["@lsp.mod.readonly"].fg, undefined);
+      assert.equal(tokens.Members.foreground, memberReference);
+      assert.equal(tokens.Variables.foreground, theme.ui.fg);
       // Providers can classify booleans and null with this same token; retain TextMate fallback.
       assert.ok(
         !Object.hasOwn(rendered.semanticTokenColors, "builtinConstant"),
@@ -331,6 +359,12 @@ test("VS Code tracks current installed Neovim semantics", async () => {
       assert.ok(!Object.hasOwn(tokens["Markup: Bold"], "foreground"));
       assert.ok(!Object.hasOwn(tokens["Markup: Italic"], "foreground"));
       assert.equal(colors["editor.findMatchForeground"], theme.ui.fg_dark);
+      for (const selector of ["function.defaultLibrary", "function.builtin"])
+        assert.equal(
+          rendered.semanticTokenColors[selector].foreground,
+          theme.syn.fun_builtin,
+          selector,
+        );
       for (const [token, role] of Object.entries({
         function: "fun",
         type: "type",
@@ -339,7 +373,6 @@ test("VS Code tracks current installed Neovim semantics", async () => {
         namespace: "keyword",
         "variable.defaultLibrary": "keyword",
         "method.defaultLibrary": "keyword",
-        "function.defaultLibrary": "fun_builtin",
         stringLiteral: "string",
       } as const))
         assert.equal(

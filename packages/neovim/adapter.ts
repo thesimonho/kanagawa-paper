@@ -130,7 +130,7 @@ export function neovimRoles(theme: ThemeDefinition) {
       selector: theme.syntax.selector,
       identifier: theme.syntax.identifier,
       keyword: theme.syntax.keyword,
-      member: theme.syntax.member,
+      member: theme.accents.primary,
       parameter: theme.syntax.parameter,
       preproc: theme.syntax.preprocessor,
       punct: theme.syntax.punctuation,

@@ -68,7 +68,7 @@ export function zedSyntaxColors(theme: Theme, styles: StylePolicy) {
     predictive: { color: syntax.comment },
     preproc: { color: syntax.preprocessor },
     primary: { color: ui.text.primary },
-    property: { color: syntax.member },
+    property: { color: theme.accents.primary },
     punctuation: { color: syntax.punctuation },
     "punctuation.bracket": { color: syntax.punctuation },
     "punctuation.delimiter": { color: syntax.punctuation },

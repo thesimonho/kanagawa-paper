@@ -80,6 +80,7 @@ test("Zed builds both variants with valid inherited colors and extension metadat
       ])
         assert.equal(rendered.style[key], neovim.ui.indent_scope);
       assert.equal(rendered.style.syntax.variable, undefined);
+      assert.equal(rendered.style.syntax.property.color, theme.accents.primary);
       assert.equal(rendered.style.syntax.property.color, neovim.syn.member);
       assert.equal(rendered.style.syntax.constant.color, neovim.syn.constant);
       assert.equal(rendered.style.syntax.function.color, theme.syntax.function);

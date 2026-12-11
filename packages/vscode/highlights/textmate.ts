@@ -143,7 +143,7 @@ export const vscodeTextMateColors = (theme: Theme, styles: StylePolicy) => [
   {
     name: "Members",
     scope: "variable.other.property",
-    settings: { foreground: theme.syntax.member },
+    settings: { foreground: theme.accents.primary },
   },
   {
     name: "Variables",

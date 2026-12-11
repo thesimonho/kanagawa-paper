@@ -215,7 +215,7 @@ export const ink = {
     },
   },
   syntax: {
-    builtinFunction: palette.dragonYellow,
+    builtinFunction: palette.waveAqua2,
     tag: palette.dragonYellow,
     selector: palette.dragonAqua,
     number: palette.dragonPink,
