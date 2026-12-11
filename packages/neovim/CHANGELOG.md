@@ -2,6 +2,54 @@
 
 <!-- version list -->
 
+## v5.2.0 (2026-12-11)
+
+### Bug Fixes
+
+- **syntax**: Align member and builtin emphasis across editors
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+- **theme**: Align property highlighting and update regression coverage
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+- **theme**: Unify theme depth and highlighting across editors
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+- **vscode**: Align fallback syntax colors with semantic tokens
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+### Build System
+
+- **dev**: Add mise task to open all three editors on the local build
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+- **dev**: Reload VS Code and Zed themes live during development
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+### Chores
+
+- Refresh generated theme files
+  ([`2b21437`](https://github.com/thesimonho/kanagawa-paper/commit/2b21437ccd6c91fd4197d4e61ca370084469de1b))
+
+### Documentation
+
+- **zed**: Remove semantic token troubleshooting section
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+### Features
+
+- **theme**: Unify editor chrome and interaction colors
+  ([#129](https://github.com/thesimonho/kanagawa-paper/pull/129),
+  [`31e142f`](https://github.com/thesimonho/kanagawa-paper/commit/31e142fc15e35f619403fbea4c0d180f652e6e63))
+
+
 ## v5.1.0 (2026-11-13)
 
 ### Chores
