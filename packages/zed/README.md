@@ -14,30 +14,6 @@ agent:
 
 Explicit text emphasis comes from `textStyles` in `shared/styles.ts` through `zedStyle`. A false bold/italic attribute emits normal weight/style; an omitted attribute inherits. The pinned theme format cannot express underline or strikethrough, and the translator rejects enabling those attributes; disabled decorations require no Zed field. Semantic token routing belongs to Zed's semantic rules, so adding a theme style alone cannot distinguish modifiers those rules discard.
 
-## TypeScript semantic highlighting
-
-Zed decides which syntax style a language-server token uses. To highlight TypeScript bindings reported as readonly variables, enable semantic tokens for TypeScript and TSX and route the readonly modifier to the theme's `constant` style. Merge these entries into your Zed settings:
-
-```json
-{
-  "languages": {
-    "TypeScript": { "semantic_tokens": "combined" },
-    "TSX": { "semantic_tokens": "combined" }
-  },
-  "global_lsp_settings": {
-    "semantic_token_rules": [
-      {
-        "token_type": "variable",
-        "token_modifiers": ["readonly"],
-        "style": ["constant"]
-      }
-    ]
-  }
-}
-```
-
-The mapping applies to readonly variables reported by any enabled language server. Ordinary properties use the member color. Use **dev: open highlights tree view** to inspect a token when its provider reports a different classification. See [Zed's semantic token guide](https://zed.dev/docs/semantic-tokens).
-
 ## Package metadata
 
 `extension.toml` declares the extension identity, version, and generated theme path. `CHANGELOG.md` holds the package release history. `build.ts` copies the manifest, changelog, root README, and license into the distribution alongside the generated theme JSON.
