@@ -339,6 +339,17 @@ test("VS Code tracks current installed Neovim semantics", async () => {
             selector,
           );
         }
+      for (const [name, semantic] of [
+        ["Namespaces", "namespace"],
+        ["Macros", "macro"],
+        ["Enum Members", "enumMember"],
+      ] as const) {
+        assert.equal(
+          tokens[name].foreground,
+          rendered.semanticTokenColors[semantic],
+          name,
+        );
+      }
       assert.equal(rendered.semanticTokenColors.enumMember, theme.syn.constant);
       assert.equal(hex("@lsp.type.property"), memberReference);
       assert.equal(

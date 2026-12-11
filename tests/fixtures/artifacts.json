@@ -38,6 +38,6 @@
   "extras/windows_terminal/kanagawa-paper-ink.jsonc": "e6f1bb21fa89d739fc13518dd51729297fdb049c883d52cc8476f8098c1aaca1",
   "extras/zellij/kanagawa-paper-canvas.kdl": "334c78fc9dbdc4cf436f68c26c5082db54cc0575c1c03402dbad0e2b4f1a847b",
   "extras/zellij/kanagawa-paper-ink.kdl": "4faf33d2eb33223e985c939cb2503726608dc0805d8d591fac63aa34a73c2be1",
-  "vscode/themes/kanagawa-paper-canvas-color-theme.json": "c836e974fe9a4d6927517977bdc32bf54586644c3bad63b4cb8bcc16e38dbb22",
-  "vscode/themes/kanagawa-paper-ink-color-theme.json": "38c50e08361a67a3d4e6241065617b2ea980f3e6700316a7dac44e6d37756014"
+  "vscode/themes/kanagawa-paper-canvas-color-theme.json": "afebb251c1e992c5891dbb1e43345b9e1c47a0be9e4ae641ded78ec9dc652514",
+  "vscode/themes/kanagawa-paper-ink-color-theme.json": "9298b988b8d79f9485c3e4e32ab4196598aaf61a167973f1b9e19c12a3d7b5b0"
 }
