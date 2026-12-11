@@ -13,7 +13,7 @@ export const vscodeTheme = (
   name: variant === "ink" ? "Ink" : "Canvas",
   type: variant === "ink" ? "dark" : "light",
   semanticHighlighting: true,
-  colors: vscodeEditorColors(theme),
+  colors: vscodeEditorColors(theme, variant),
   tokenColors: vscodeTextMateColors(theme, styles),
   semanticTokenColors: vscodeSemanticColors(theme, styles),
 });

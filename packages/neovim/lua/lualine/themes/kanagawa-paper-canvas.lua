@@ -26,8 +26,8 @@ return {
 		b = { bg = theme.ui.bg_p2, fg = theme.modes.replace },
 	},
 	inactive = {
-		a = { bg = theme.ui.bg_m2, fg = theme.ui.fg_dim },
-		b = { bg = theme.ui.bg_m2, fg = theme.ui.fg_dim, gui = gui(styles.inactiveStatusline) },
-		c = { bg = theme.ui.bg_m2, fg = theme.ui.fg_dim },
+		a = { bg = theme.ui.bg_statusline_nc, fg = theme.ui.fg_dim },
+		b = { bg = theme.ui.bg_statusline_nc, fg = theme.ui.fg_dim, gui = gui(styles.inactiveStatusline) },
+		c = { bg = theme.ui.bg_statusline_nc, fg = theme.ui.fg_dim },
 	},
 }

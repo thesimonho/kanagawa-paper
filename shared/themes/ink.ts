@@ -21,8 +21,15 @@ export const ink = {
         p2: palette.sumiInk5,
       },
       editor: {
-        inactiveBackground: palette.sumiInk1,
+        inactiveBackground: palette.sumiInk2,
         background: palette.sumiInk3,
+      },
+      sidebar: {
+        background: palette.sumiInk2,
+      },
+      frame: {
+        background: palette.sumiInk0,
+        inactiveBackground: palette.sumiInkn1,
       },
       floating: {
         background: palette.sumiInk4,
@@ -62,11 +69,14 @@ export const ink = {
       background: palette.sumiInk5,
     },
     statusline: {
-      background: palette.sumiInk4,
+      background: palette.sumiInk0,
+      inactiveBackground: palette.dragonBlack0,
     },
     border: {
       default: palette.dragonBlack6,
-      separator: palette.dragonViolet,
+      separator: palette.dragonBlack5,
+      subtle: palette.dragonBlack4,
+      focus: palette.fujiGray,
     },
     heading: {
       primary: palette.dragonViolet,
@@ -85,17 +95,20 @@ export const ink = {
         thumb: palette.sumiInk6,
       },
     },
+    switcher: {
+      selectedBackground: palette.sumiInk5,
+    },
     tabs: {
-      background: palette.sumiInk0,
+      background: palette.sumiInk2,
       inactive: {
         foreground: palette.dragonBlack5,
-        background: palette.sumiInk0,
+        background: palette.sumiInk2,
       },
       alternate: {
         foreground: palette.dragonPink,
-        background: palette.sumiInk0,
+        background: palette.sumiInk2,
       },
-      indicator: palette.dragonBlue,
+      indicator: palette.dragonYellow,
       selected: {
         background: palette.sumiInk3,
         foreground: palette.dragonWhite,
@@ -110,8 +123,13 @@ export const ink = {
         background: palette.sumiInk5,
         foreground: inherit,
       },
+      hover: palette.sumiInk5,
       background: palette.sumiInk4,
       foreground: palette.fujiWhite,
+    },
+    list: {
+      hover: palette.sumiInk3,
+      selected: palette.sumiInk4,
     },
   },
   accents: {
@@ -123,8 +141,9 @@ export const ink = {
     tertiary: palette.waveAqua1,
     muted: palette.dragonGray3,
     inverse: palette.sumiInk4,
-    primary: palette.dragonBlue,
-    secondary: palette.dragonOrange,
+    primary: palette.dragonYellow,
+    secondary: palette.lotusViolet3,
+    secondaryHover: brighten(palette.lotusViolet3, 0.035),
   },
   rainbow: {
     4: palette.dragonOrange2,

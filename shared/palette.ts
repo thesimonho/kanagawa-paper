@@ -101,7 +101,7 @@ export const rawPalette = {
   lotusTeal3: "#5a7785",
   lotusViolet1: "#a09cac",
   lotusViolet2: "#766b90",
-  lotusViolet3: "#c9cbd1",
+  lotusViolet3: "#605674",
   lotusViolet4: "#624c83",
   lotusWhite0: "#d5cea3",
   lotusWhite1: "#dcd5ac",

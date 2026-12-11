@@ -30,13 +30,16 @@ local function reload()
 	end
 	M.opts._theme = colorscheme:match("kanagawa%-paper%-(.+)")
 	print("🚀 Reloading " .. M.module)
+	-- Keep the user's configured options (e.g. dim_inactive); only the dev fields override them.
+	local config = package.loaded[M.module .. ".config"]
+	local options = vim.tbl_deep_extend("force", {}, config and config.options or {}, M.opts)
 	for k in pairs(package.loaded) do
 		if k:sub(1, #M.module) == M.module then
 			package.loaded[k] = nil
 		end
 	end
 	M.cache = {}
-	require(M.module).setup(M.opts)
+	require(M.module).setup(options)
 	M.reset()
 	local marker = root .. "/dist/.neovim-build.json"
 	local ok, metadata = pcall(function()

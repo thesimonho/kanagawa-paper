@@ -24,6 +24,13 @@ export const canvas = {
         inactiveBackground: palette.canvasWhite3,
         background: palette.canvasWhite4,
       },
+      sidebar: {
+        background: palette.canvasWhite3,
+      },
+      frame: {
+        background: palette.canvasWhite2,
+        inactiveBackground: palette.canvasWhite1,
+      },
       floating: {
         background: palette.canvasWhite6,
         border: {
@@ -63,10 +70,13 @@ export const canvas = {
     },
     statusline: {
       background: palette.canvasWhite2,
+      inactiveBackground: palette.canvasWhite1,
     },
     border: {
       default: palette.canvasGray3,
-      separator: palette.canvasViolet2,
+      separator: palette.dragonGray,
+      subtle: palette.canvasWhite1,
+      focus: palette.canvasGray2,
     },
     heading: {
       primary: palette.canvasBlue2,
@@ -85,15 +95,18 @@ export const canvas = {
         thumb: palette.canvasGray1,
       },
     },
+    switcher: {
+      selectedBackground: palette.canvasWhite3,
+    },
     tabs: {
-      background: palette.canvasWhite1,
+      background: palette.canvasWhite3,
       inactive: {
         foreground: palette.canvasGray2,
-        background: palette.canvasWhite1,
+        background: palette.canvasWhite3,
       },
       alternate: {
         foreground: palette.canvasPink1,
-        background: palette.canvasWhite1,
+        background: palette.canvasWhite3,
       },
       indicator: palette.canvasTeal1,
       selected: {
@@ -110,8 +123,13 @@ export const canvas = {
         background: palette.canvasWhite3,
         foreground: inherit,
       },
+      hover: palette.canvasWhite2,
       background: palette.canvasWhite6,
       foreground: palette.canvasGray3,
+    },
+    list: {
+      hover: palette.canvasWhite2,
+      selected: palette.canvasWhite1,
     },
   },
   accents: {
@@ -125,6 +143,7 @@ export const canvas = {
     inverse: palette.canvasWhite2,
     primary: palette.canvasTeal1,
     secondary: palette.canvasOrange1,
+    secondaryHover: blend(palette.canvasOrange2, palette.canvasOrange1, 0.8),
   },
   rainbow: {
     4: palette.canvasOrange2,

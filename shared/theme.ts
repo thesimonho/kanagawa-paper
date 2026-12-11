@@ -23,6 +23,13 @@ export interface ThemeDefinition {
         inactiveBackground: ColorExpression;
         background: ColorExpression;
       };
+      sidebar: {
+        background: ColorExpression;
+      };
+      frame: {
+        background: ColorExpression;
+        inactiveBackground: ColorExpression;
+      };
       floating: {
         background: ColorExpression;
         border: {
@@ -62,10 +69,13 @@ export interface ThemeDefinition {
     };
     statusline: {
       background: ColorExpression;
+      inactiveBackground: ColorExpression;
     };
     border: {
       default: ColorExpression;
       separator: ColorExpression;
+      subtle: ColorExpression;
+      focus: ColorExpression;
     };
     heading: {
       primary: ColorExpression;
@@ -83,6 +93,9 @@ export interface ThemeDefinition {
         track: ColorExpression;
         thumb: ColorExpression;
       };
+    };
+    switcher: {
+      selectedBackground: ColorExpression;
     };
     tabs: {
       background: ColorExpression;
@@ -109,8 +122,13 @@ export interface ThemeDefinition {
         background: ColorExpression;
         foreground: ColorExpression;
       };
+      hover: ColorExpression;
       background: ColorExpression;
       foreground: ColorExpression;
+    };
+    list: {
+      hover: ColorExpression;
+      selected: ColorExpression;
     };
   };
   accents: {
@@ -124,6 +142,7 @@ export interface ThemeDefinition {
     inverse: ColorExpression;
     primary: ColorExpression;
     secondary: ColorExpression;
+    secondaryHover: ColorExpression;
   };
   rainbow: {
     4: ColorExpression;

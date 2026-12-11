@@ -7,7 +7,8 @@ function M.get(colors, opts)
 
 	return {
 		NeoTreeNormal = { link = "NormalFloat" },
-		NeoTreeNormalNC = { link = "NormalFloat" },
+		NeoTreeNormalNC = opts.dim_inactive and { link = "NormalNC" }
+			or { fg = theme.ui.fg, bg = not opts.transparent and theme.ui.bg_sidebar or "NONE" },
 		NeoTreeFloatTitle = vim.tbl_extend(
 			"force",
 			{ fg = theme.ui.fg_reverse, bg = theme.accent.accent1 },
