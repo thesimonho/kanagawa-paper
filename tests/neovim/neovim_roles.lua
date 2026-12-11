@@ -12,6 +12,8 @@ for _, variant in ipairs({ "ink", "canvas" }) do
 		"@variable.builtin",
 		"@variable.member",
 		"@lsp.type.property",
+		"@lsp.typemod.property.declaration",
+		"@lsp.typemod.property.definition",
 		"@lsp.mod.readonly",
 		"@lsp.typemod.variable.static",
 		"Boolean",

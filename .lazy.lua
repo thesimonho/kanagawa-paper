@@ -4,8 +4,9 @@ vim.opt.runtimepath:prepend(root .. "/dist/neovim")
 
 local M = {
 	module = "kanagawa-paper",
-	colorscheme = "kanagawa-paper-canvas",
-	opts = { _theme = "canvas", all_plugins = true, cache = false },
+	-- `mise run dev` sets KANAGAWA_PAPER_THEME to choose the initial theme.
+	colorscheme = "kanagawa-paper-" .. (vim.env.KANAGAWA_PAPER_THEME or "canvas"),
+	opts = { _theme = vim.env.KANAGAWA_PAPER_THEME or "canvas", all_plugins = true, cache = false },
 	globals = { vim = vim },
 	cache = {}, ---@type table<string, boolean>
 }
@@ -29,13 +30,16 @@ local function reload()
 	end
 	M.opts._theme = colorscheme:match("kanagawa%-paper%-(.+)")
 	print("🚀 Reloading " .. M.module)
+	-- Keep the user's configured options (e.g. dim_inactive); only the dev fields override them.
+	local config = package.loaded[M.module .. ".config"]
+	local options = vim.tbl_deep_extend("force", {}, config and config.options or {}, M.opts)
 	for k in pairs(package.loaded) do
 		if k:sub(1, #M.module) == M.module then
 			package.loaded[k] = nil
 		end
 	end
 	M.cache = {}
-	require(M.module).setup(M.opts)
+	require(M.module).setup(options)
 	M.reset()
 	local marker = root .. "/dist/.neovim-build.json"
 	local ok, metadata = pcall(function()
@@ -56,7 +60,13 @@ local augroup = vim.api.nvim_create_augroup("colorscheme_dev", { clear = true })
 vim.api.nvim_create_autocmd("User", {
 	pattern = "VeryLazy",
 	group = augroup,
-	callback = reload,
+	callback = function()
+		-- An explicit theme overrides whatever the user config loaded first.
+		if vim.env.KANAGAWA_PAPER_THEME then
+			vim.g.colors_name = M.colorscheme
+		end
+		reload()
+	end,
 })
 -- Publication replaces the output directory. Watch its parent and reload only
 -- after the successful-build marker changes, never on an in-progress save.

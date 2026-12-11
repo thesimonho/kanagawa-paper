@@ -157,7 +157,8 @@ assert(groups.NeoTreeFileNameOpened.italic == false)
 assert(groups.NvimTreeOpenedFile.italic == false)
 assert(groups.CursorLineNr.bold == false)
 assert(groups["@markup.underline"].underline == false)
--- A color-only semantic modifier must not acquire a style reset.
+-- Readonly alone must not recolor or reset the styling of a token.
+assert(groups["@lsp.mod.readonly"].fg == nil)
 assert(groups["@lsp.mod.readonly"].bold == nil)
 assert(groups["@lsp.mod.readonly"].italic == nil)
 assert(groups["@variable"].bold == nil)

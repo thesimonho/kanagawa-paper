@@ -22,7 +22,15 @@ for (const [name, definition] of Object.entries({ ink, canvas })) {
       default: baseline[name].theme.ui.nontext,
       active: name === "canvas" ? "#6c828c" : "#c4b28a",
     });
-    const { line_numbers, ...ui } = resolved.ui;
+    assert.equal(
+      resolved.ui.bg_sidebar,
+      name === "canvas" ? "#d8d8d2" : "#1a1a22",
+    );
+    assert.equal(
+      resolved.ui.bg_statusline_nc,
+      name === "canvas" ? "#cbc8bc" : "#0d0c0c",
+    );
+    const { line_numbers, bg_sidebar, bg_statusline_nc, ...ui } = resolved.ui;
     assert.deepEqual(
       { ...resolved, ui: { ...ui, bg_gutter: "none" } },
       baseline[name].theme,
@@ -63,6 +71,8 @@ test("installed Neovim preserves baseline highlights and customization semantics
     for (const [name, value] of Object.entries(actual)) {
       // Compare the original role surface; dedicated tests cover added roles.
       delete value.colors.theme.ui.line_numbers;
+      delete value.colors.theme.ui.bg_sidebar;
+      delete value.colors.theme.ui.bg_statusline_nc;
       assert.equal(hash(JSON.stringify(sorted(value))), expected[name], name);
     }
   } finally {

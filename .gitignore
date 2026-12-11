@@ -12,6 +12,7 @@ TODO.md
 /dist/*
 !/dist/README.md
 /.venv/
+/.dev/
 **/__pycache__/
 node_modules/
 

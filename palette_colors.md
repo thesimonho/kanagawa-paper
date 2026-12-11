@@ -103,7 +103,7 @@
 | **lotusTeal3** | ![5a7785](https://placehold.co/40x15/5a7785/5a7785.png) | `#5a7785` |
 | **lotusViolet1** | ![a09cac](https://placehold.co/40x15/a09cac/a09cac.png) | `#a09cac` |
 | **lotusViolet2** | ![766b90](https://placehold.co/40x15/766b90/766b90.png) | `#766b90` |
-| **lotusViolet3** | ![c9cbd1](https://placehold.co/40x15/c9cbd1/c9cbd1.png) | `#c9cbd1` |
+| **lotusViolet3** | ![605674](https://placehold.co/40x15/605674/605674.png) | `#605674` |
 | **lotusViolet4** | ![624c83](https://placehold.co/40x15/624c83/624c83.png) | `#624c83` |
 | **lotusWhite0** | ![d5cea3](https://placehold.co/40x15/d5cea3/d5cea3.png) | `#d5cea3` |
 | **lotusWhite1** | ![dcd5ac](https://placehold.co/40x15/dcd5ac/dcd5ac.png) | `#dcd5ac` |

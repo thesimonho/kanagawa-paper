@@ -107,11 +107,26 @@ export const vscodeTextMateColors = (theme: Theme, styles: StylePolicy) => [
   },
   {
     name: "Modules",
-    scope: ["entity.name.namespace", "support.type.object.module"],
+    scope: "support.type.object.module",
     settings: {
       foreground: theme.syntax.type,
       fontStyle: textMateStyle(styles.type),
     },
+  },
+  {
+    name: "Namespaces",
+    scope: "entity.name.namespace",
+    settings: { foreground: theme.syntax.keyword },
+  },
+  {
+    name: "Macros",
+    scope: ["entity.name.function.macro", "entity.name.type.macro"],
+    settings: { foreground: theme.syntax.preprocessor },
+  },
+  {
+    name: "Enum Members",
+    scope: "variable.other.enummember",
+    settings: { foreground: theme.syntax.constant },
   },
   {
     name: "Built-in Variables",
@@ -143,7 +158,7 @@ export const vscodeTextMateColors = (theme: Theme, styles: StylePolicy) => [
   {
     name: "Members",
     scope: "variable.other.property",
-    settings: { foreground: theme.syntax.member },
+    settings: { foreground: theme.accents.primary },
   },
   {
     name: "Variables",

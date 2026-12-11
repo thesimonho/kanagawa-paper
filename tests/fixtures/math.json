@@ -912,12 +912,12 @@
     "chain": "#c4b295"
   },
   "lotusViolet3": {
-    "brighten": "#d4d5da",
-    "darken": "#4a4d55",
-    "saturate": "#c9cbd0",
-    "blend": "#47505c",
-    "background": "#b2b5bd",
-    "chain": "#d1be9e"
+    "brighten": "#7e7493",
+    "darken": "#292433",
+    "saturate": "#5f576f",
+    "blend": "#2c384a",
+    "background": "#564d69",
+    "chain": "#c5af95"
   },
   "canvasGray3": {
     "brighten": "#7d8287",

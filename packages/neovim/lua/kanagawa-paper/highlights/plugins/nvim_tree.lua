@@ -7,8 +7,9 @@ function M.get(colors, opts)
 
 	return {
 		NvimTreeIndentMarker = { fg = theme.ui.indent },
-		NvimTreeNormal = { link = "Normal" },
-		NvimTreeNormalNC = { link = "NvimTreeNormal" },
+		NvimTreeNormal = { link = "NormalFloat" },
+		NvimTreeNormalNC = opts.dim_inactive and { link = "NormalNC" }
+			or { fg = theme.ui.fg, bg = not opts.transparent and theme.ui.bg_sidebar or "NONE" },
 		NvimTreeCursorLine = { link = "CursorLineAlt" },
 		NvimTreeGitDirty = { fg = theme.vcs.changed },
 		NvimTreeGitNew = { fg = theme.vcs.added },

@@ -18,7 +18,10 @@ function M.setup(colors, opts)
 		["@lsp.type.method"] = vim.tbl_extend("force", { fg = theme.syn.fun }, styles.functions), -- Function
 		["@lsp.type.namespace"] = { fg = theme.syn.keyword }, -- Structure
 		["@lsp.type.parameter"] = { fg = theme.syn.parameter }, -- Identifier
-		-- ["@lsp.type.property"] = { link = "Identifier" },
+		["@lsp.type.property"] = { link = "@variable.member" },
+		["@lsp.typemod.property.declaration"] = { fg = theme.ui.fg },
+		["@lsp.typemod.property.definition"] = { fg = theme.ui.fg },
+		["@lsp.typemod.variable.classMember"] = { link = "@variable.member" },
 		-- ["@lsp.type.struct"] = { link = "Structure" },
 		-- ["@lsp.type.type"] = { link = "Type" },
 		-- ["@lsp.type.typeParameter"] = { link = "TypeDef" },
@@ -34,7 +37,8 @@ function M.setup(colors, opts)
 		["@lsp.type.builtinConstant"] = { fg = theme.syn.constant },
 		["@lsp.type.magicFunction"] = { fg = theme.syn.special1 },
 
-		["@lsp.mod.readonly"] = { fg = theme.syn.constant },
+		-- Readonly bindings are not necessarily named constants.
+		["@lsp.mod.readonly"] = {},
 		["@lsp.mod.typeHint"] = { fg = theme.syn.type },
 		["@lsp.mod.defaultLibrary"] = { fg = theme.syn.keyword },
 		["@lsp.mod.builtin"] = { fg = theme.syn.constant },
